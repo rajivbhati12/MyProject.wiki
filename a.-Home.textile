@@ -1,0 +1,20 @@
+Welcome to the MyProject wiki!<br>
+
+Architecture:-
+
+A. Linux box with ubuntu as server
+# Install ubuntu 16.04LTS - <a href="https://www.ubuntu.com/download"> Ubuntu download</a>
+# Ubuntu as Jenkin's Slave
+a. If not exist, <code>sudo groupadd docker </code>
+b. Create jenkins user by following on screen instructions <code>sudo adduser jenkins --shell /bin/bash</code>
+c. Switch user to jenkins <code>su jenkins</code>
+d. Make jenkins_slave directory for jobs <code>mkdir /home/jenkins/jenkins_slave</code>
+e. 
+
+B. Install docker and setup container
+# Steps: <a href="https://github.com/rajivbhati12/MyProject/wiki/b.-DockerBox">Docker Box</a>
+# ToDo
+
+C. Setup Jenkins
+# Steps: <a href="https://github.com/rajivbhati12/MyProject/wiki/c.-Container-:-Jenkins">Jenkins</a>
+# ToDo
