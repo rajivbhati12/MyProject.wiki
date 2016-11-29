@@ -1,0 +1,43 @@
+
+Stage1:- Install Docker on Linux server - Ubuntu 16.04 [https://docs.docker.com/engine/installation/linux/ubuntulinux/]
+   a.	sudo apt-get update
+   b.	sudo apt-get install apt-transport-https ca-certificates
+   c.	sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
+   d.	deb https://apt.dockerproject.org/repo ubuntu-xenial main
+   e.	echo "deb https://apt.dockerproject.org/repo ubuntu-xenial main" | sudo tee /etc/apt/sources.list.d/docker.list
+   f.	sudo apt-get update
+   g.	apt-cache policy docker-engine
+   h.	sudo apt-get install -y docker-engine
+   i.	sudo systemctl status docker
+   j.	sudo apt-get update
+
+Stage2:- Enable docker for API access
+   a.	sudo vim /lib/systemd/system/docker.service
+   b.	Append "-H tcp://0.0.0.0:4243" after "ExecStart=/usr/bin/dockerd -H fd://"
+   c.	systemctl daemon-reload , to process updated information
+   d.	sudo service docker restart
+   e.	curl http://localhost:4243/version , should output similar to {"Version":"1.12.2","ApiVersion":"1.24","GitCommit":"bb80604","GoVersion":"go1.6.3","Os":"linux","Arch":"amd64","KernelVersion":"4.4.0-31-generic","BuildTime":"2016-10-11T18:29:41.366230153+00:00"}
+
+Stage3:- Download images
+
+   a.	https://hub.docker.com/r/selenium/hub/ :- docker pull selenium/hub
+   b.	https://hub.docker.com/r/selenium/node-firefox/  :- docker pull selenium/node-firefox
+   c.	https://hub.docker.com/r/selenium/node-chrome/  :- docker pull selenium/node-chrome
+   d.	https://hub.docker.com/_/jenkins/  :- docker pull jenkins
+
+Stage4:- Run images
+
+   a.	docker run -d -P --name selenium-hub selenium/hub
+   b.	docker run -d --name selenium-node-firefox --link selenium-hub:hub selenium/node-firefox
+   c.	docker run -d --name selenium-node-chrome --link selenium-hub:hub selenium/node-chrome
+   d.	docker run -d --name selenium-node-chrome-debug --link selenium-hub:hub selenium/node-chrome-debug
+   e.	docker run --name pari-ka-jenkins -p 8080:8080 -p 50000:50000 jenkins
+
+Stage5:- Verify containers are accessible over the network
+
+   a.	docker ps -a :- 
+        i.	Server to hub port number can be use to access selenium grid console from network machines; example if 0.0.0.0:32768->4444/tcp; open browser in dev box and navigate to http://<serverIP>:32768/grid/console to view console
+       ii.	Likewise for Jenkins url will be http://<serverIP>:8080/ as port 8080 was specified in run command
+
+
+
