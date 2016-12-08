@@ -4,12 +4,18 @@ Architecture:-
 
 A. Linux box with ubuntu as server
 # Install ubuntu 16.04LTS - <a href="https://www.ubuntu.com/download"> Ubuntu download</a>
-# Ubuntu as Jenkin's Slave
-a. If <code>docker</code> group do not exist, <code>sudo groupadd docker </code>
-b. Create <code>jenkins</code> user to enable executing command on slave by Jenkins, follow on screen instructions for: <code>sudo adduser jenkins --shell /bin/bash</code>
-c. Switch user to jenkins <code>su jenkins</code>
-d. Make jenkins_slave directory for jobs <code>mkdir /home/jenkins/jenkins_slave</code>
-e. 
+# Ubuntu/Docker server as Jenkin's Slave
+## Add User
+### If <code>docker</code> group do not exist, <code>sudo groupadd docker </code> 
+### Create <code>jenkins</code> user to enable executing command on slave by Jenkins, follow on screen instructions for: <code>sudo adduser jenkins --shell /bin/bash</code>
+### Switch user to jenkins <code>su jenkins</code>
+### Make jenkins_slave directory for jobs <code>mkdir /home/jenkins/jenkins_slave</code>
+## Create ssh key
+### Create a .ssh directory <code>mkdir ~/.ssh && cd ~/.ssh</code>
+### Create an ssh key pair, follow on screen instructions & press enter for default <code>ssh-keygen -t rsa -C "The access key for Jenkins slaves by Rajiv Bhati"</code>
+### Add to authorized_keys file <code>cat id_rsa.pub > ~/.ssh/authorized_keys</code>
+## Add slave node and credential in Jenkins master
+### Refer: <a href="https://github.com/rajivbhati12/MyProject/wiki/c.-Container-:-Jenkins">Jenkins setup</a>
 
 B. Install docker and setup container
 # Steps: <a href="https://github.com/rajivbhati12/MyProject/wiki/b.-DockerBox">Docker Box</a>
