@@ -1,34 +1,42 @@
-A. Follow onscreen instructions to do initial setup
-B. Create user[admin & non-admin] and setup Matrix-based security as the Authorization. Refer <a href="https://wiki.jenkins-ci.org/display/JENKINS/Standard+Security+Setup">Standard security setup</a> and <a href="https://wiki.jenkins-ci.org/display/JENKINS/Securing+Jenkins">Securing Jenkins</a>
-C. Add private key
-# Go to Jenkins > Credentials > System > Global Credentials > Add Credentials
-## Kind: SSH username with private key
-## Scope: Global (Jenkins, nodes, items, all child items, etc)
-## Username: jenkins
-## Private Key: Select :- Enter directly
-## Key: <paste output of <code>cat id_rsa</code>>
-### Login to slave server as <code>jenkins</code> user
-### Go to <code>.ssh</code>
-### Copy output of <code>cat id_rsa</code>
-## Passphrase: <empty or as per user creation>
-## Description: Jenkins user for Slave machine
-
-D. Add slave node
-# Go to Jenkins > Manage Jenkins > Manage nodes > New Node
-## Node Name: My Test Node
-## Select - Permanent Agent
-## Configuration ->
-### Name: My Test Node <prepopulated>
-### Description: My <Ubuntu/Docker> Slave box 
-### # of executors: 2
-### Remote root directory: /home/jenkins/jenkins_slave
-### Labels: <Ubuntu/docker>_slave
-### Usage: Only build jobs with label expressions matching this node
-### Launch method: Launch slave agents on Unix machines via SSH
-#### Host: <Ubuntu/Docker> server IP address
-#### Credentials: Select the ssh jenkins user in server setup <code>jenkins (Jenkins user for Slave machine)</code>
-### Availability: Keep this agent online as much as possible
-
+# Follow onscreen instructions to do initial setup
+# Create user[admin & non-admin] and setup Matrix-based security as the Authorization. Refer <a href="https://wiki.jenkins-ci.org/display/JENKINS/Standard+Security+Setup">Standard security setup</a> and <a href="https://wiki.jenkins-ci.org/display/JENKINS/Securing+Jenkins">Securing Jenkins</a>
+# Add private key
+## Go to Jenkins > Credentials > System > Global Credentials > Add Credentials
+### Kind: SSH username with private key
+### Scope: Global (Jenkins, nodes, items, all child items, etc)
+### Username: jenkins
+### Private Key: Select :- Enter directly
+### Key: <paste output of <code>cat id_rsa</code>>
+#### Login to slave server as <code>jenkins</code> user
+#### Go to <code>.ssh</code>
+#### Copy output of <code>cat id_rsa</code>
+### Passphrase: <empty or as per user creation>
+### Description: Jenkins user for Slave machine
+# Add slave node
+## Go to Jenkins > Manage Jenkins > Manage nodes > New Node
+### Node Name: My Test Node
+### Select: Permanent Agent
+### Configuration ->
+#### Name: My Test Node <prepopulated>
+#### Description: My <Ubuntu/Docker> Slave box 
+#### # of executors: 2
+#### Remote root directory: /home/jenkins/jenkins_slave
+#### Labels: <Ubuntu/docker>_slave
+#### Usage: Only build jobs with label expressions matching this node
+#### Launch method: Launch slave agents on Unix machines via SSH
+##### Host: <Ubuntu/Docker> server IP address
+##### Credentials: Select the ssh jenkins user in server setup <code>jenkins (Jenkins user for Slave machine)</code>
+#### Availability: Keep this agent online as much as possible
+# Test the slave
+## Create a Free style project and configure as:
+### Project name: Slave_test
+### Description: To test slave got configure correct
+### Restrict where this project can be run: <Ubuntu/docker>_slave
+### Add Build Execute Shell command
+#### If slave has docker <code>docker ps -a</code>
+## Save
+## Build now
+## Console output should reflect the result of <code>docker ps -a</code>
 
 
 
