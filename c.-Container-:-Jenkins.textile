@@ -14,6 +14,20 @@ C. Add private key
 ## Description: Jenkins user for Slave machine
 
 D. Add slave node
+# Go to Jenkins > Manage Jenkins > Manage nodes > New Node
+## Node Name: My Test Node
+## Select - Permanent Agent
+## Configuration ->
+### Name: My Test Node <prepopulated>
+### Description: My <Ubuntu/Docker> Slave box 
+### # of executors: 2
+### Remote root directory: /home/jenkins/jenkins_slave
+### Labels: <Ubuntu/docker>_slave
+### Usage: Only build jobs with label expressions matching this node
+### Launch method: Launch slave agents on Unix machines via SSH
+#### Host: <Ubuntu/Docker> server IP address
+#### Credentials: Select the ssh jenkins user in server setup <code>jenkins (Jenkins user for Slave machine)</code>
+### Availability: Keep this agent online as much as possible
 
 
 
