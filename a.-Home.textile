@@ -5,8 +5,8 @@ Architecture:-
 A. Linux box with ubuntu as server
 # Install ubuntu 16.04LTS - <a href="https://www.ubuntu.com/download"> Ubuntu download</a>
 # Ubuntu as Jenkin's Slave
-a. If not exist, <code>sudo groupadd docker </code>
-b. Create jenkins user by following on screen instructions <code>sudo adduser jenkins --shell /bin/bash</code>
+a. If <code>docker</code> group do not exist, <code>sudo groupadd docker </code>
+b. Create <code>jenkins</code> user to enable executing command on slave by Jenkins, follow on screen instructions for: <code>sudo adduser jenkins --shell /bin/bash</code>
 c. Switch user to jenkins <code>su jenkins</code>
 d. Make jenkins_slave directory for jobs <code>mkdir /home/jenkins/jenkins_slave</code>
 e. 
