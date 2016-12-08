@@ -1,0 +1,22 @@
+A. Follow onscreen instructions to do initial setup
+B. Create user[admin & non-admin] and setup Matrix-based security as the Authorization. Refer <a href="https://wiki.jenkins-ci.org/display/JENKINS/Standard+Security+Setup">Standard security setup</a> and <a href="https://wiki.jenkins-ci.org/display/JENKINS/Securing+Jenkins">Securing Jenkins</a>
+C. Add private key
+# Go to Jenkins > Credentials > System > Global Credentials > Add Credentials
+## Kind: SSH username with private key
+## Scope: Global (Jenkins, nodes, items, all child items, etc)
+## Username: jenkins
+## Private Key: Select :- Enter directly
+## Key: <paste output of <code>cat id_rsa</code>>
+### Login to slave server as <code>jenkins</code> user
+### Go to <code>.ssh</code>
+### Copy output of <code>cat id_rsa</code>
+## Passphrase: <empty or as per user creation>
+## Description: Jenkins user for Slave machine
+
+D. Add slave node
+
+
+
+
+
+
