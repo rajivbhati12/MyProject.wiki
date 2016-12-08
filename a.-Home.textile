@@ -14,7 +14,7 @@ A. Linux box with ubuntu as server
 ### Create a .ssh directory <code>mkdir ~/.ssh && cd ~/.ssh</code>
 ### Create an ssh key pair, follow on screen instructions & press enter for default <code>ssh-keygen -t rsa -C "The access key for Jenkins slaves by Rajiv Bhati"</code>
 ### Add to authorized_keys file <code>cat id_rsa.pub > ~/.ssh/authorized_keys</code>
-## Add slave node and credential in Jenkins master
+## Add private key & slave node in Jenkins master
 ### Refer: <a href="https://github.com/rajivbhati12/MyProject/wiki/c.-Container-:-Jenkins">Jenkins setup</a>
 
 B. Install docker and setup container
